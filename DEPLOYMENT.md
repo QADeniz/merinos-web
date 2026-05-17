@@ -24,7 +24,7 @@
 
 1. Idite na https://resend.com i registrujte se
 2. Kreirajte API key (Settings → API Keys → Create API Key)
-3. Za slanje sa vaše domene (merinos.ba), dodajte DNS zapis koji će vam Resend pokazati
+3. Za slanje sa vaše domene (tepihcentarmerinos.ba), dodajte DNS zapis koji će vam Resend pokazati
    (ili koristite besplatni @resend.dev email za testiranje)
 
 ---
@@ -60,30 +60,32 @@ ADMIN_PASSWORD=odaberite_jaku_lozinku
 NEXT_PUBLIC_WHATSAPP_NUMBER=38762758310
 NEXT_PUBLIC_VIBER_NUMBER=38762758310
 NEXT_PUBLIC_OWNER_EMAIL=merinostepihcentar@gmail.com
-NEXT_PUBLIC_SITE_URL=https://merinos.ba
-NEXT_PUBLIC_DELIVERY_FEE=12
-NEXT_PUBLIC_FREE_DELIVERY_OVER=200
+NEXT_PUBLIC_SITE_URL=https://tepihcentarmerinos.ba
 ```
 
 5. Kliknite "Deploy" — stranica ide live za ~2 minute!
 
 ---
 
-## KORAK 5 — Domena (merinos.ba)
+## KORAK 5 — Domena (tepihcentarmerinos.ba)
 
-1. Prijavite se kod vašeg domain registrara (gdje ste kupili merinos.ba)
-2. U Vercel, idite na vaš projekat → Settings → Domains → Add domain: merinos.ba
-3. Vercel će vam pokazati DNS zapise koje trebate dodati kod registrara:
-   - A record: @ → 76.76.21.21
-   - CNAME: www → cname.vercel-dns.com
-4. Sačekajte 24h za propagaciju DNS-a
+1. Registrujte domen **tepihcentarmerinos.ba** kod .ba registrara (npr. NIC.ba ili vaš hosting provajder)
+2. U Vercel: projekat → **Settings** → **Domains** → **Add**:
+   - `tepihcentarmerinos.ba`
+   - `www.tepihcentarmerinos.ba` (preporučeno)
+3. Kod registrara dodajte DNS zapise koje Vercel prikaže (obično):
+   - **A** zapis: `@` → `76.76.21.21`
+   - **CNAME**: `www` → `cname.vercel-dns.com`
+4. Sačekajte propagaciju DNS-a (nekoliko minuta do 24h)
+5. U Vercel env postavite: `NEXT_PUBLIC_SITE_URL=https://tepihcentarmerinos.ba`
+6. Za email narudžbe (Resend): verifikujte domenu i dodajte `RESEND_FROM_EMAIL=narudzbe@tepihcentarmerinos.ba`
 
 ---
 
 ## KORAK 6 — Testiranje
 
-1. Otvorite merinos.ba u browseru
-2. Dodajte testni tepih u Admin panelu: merinos.ba/admin
+1. Otvorite tepihcentarmerinos.ba u browseru
+2. Dodajte testni tepih u Admin panelu: tepihcentarmerinos.ba/admin
 3. Lozinka: ono što ste unijeli kao ADMIN_PASSWORD
 4. Probajte naručiti tepih — trebate dobiti WhatsApp/Viber poruku
 
@@ -91,7 +93,7 @@ NEXT_PUBLIC_FREE_DELIVERY_OVER=200
 
 ## Admin panel
 
-URL: https://merinos.ba/admin
+URL: https://tepihcentarmerinos.ba/admin
 - Dodajte/editujte/brišite tepise
 - Uploadujte slike
 - Označite kao "Na stanju" ili "Nedostupno"

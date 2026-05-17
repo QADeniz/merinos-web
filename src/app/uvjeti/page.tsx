@@ -6,7 +6,7 @@ export default function UvjetiPage() {
       <h1 className="text-3xl font-black text-gray-900 mb-8">Uvjeti korištenja</h1>
       <div className="text-gray-700 leading-relaxed space-y-6">
         <p>
-          Korištenjem web stranice merinos.ba prihvatate ove uvjete korištenja.
+          Korištenjem web stranice tepihcentarmerinos.ba prihvatate ove uvjete korištenja.
           Molimo vas da ih pažljivo pročitate.
         </p>
         <h2 className="text-xl font-bold text-gray-900">O nama</h2>
@@ -18,7 +18,7 @@ export default function UvjetiPage() {
         <ul className="list-disc pl-5 space-y-2">
           <li>Narudžbe se vrše putem web stranice, WhatsApp-a ili Vibera.</li>
           <li>Sve cijene su iskazane u konvertibilnim markama (KM) s uračunatim PDV-om.</li>
-          <li>Dostava iznosi 12 KM, a besplatna je za narudžbe iznad 200 KM.</li>
+          <li>Dostava na adresu — cijena i rok dogovara se pri narudžbi.</li>
           <li>Plaćanje se vrši pouzećem — gotovinom ili karticom pri preuzimanju.</li>
           <li>Narudžba postaje obavezujuća nakon telefonske potvrde od strane naših zaposlenika.</li>
         </ul>

@@ -8,6 +8,10 @@ import { Plus, Pencil, Trash2, Power, LogOut, Package, MonitorPlay } from 'lucid
 import { Product } from '@/types';
 import { formatPrice } from '@/lib/utils';
 import ProductForm from '@/components/admin/ProductForm';
+import {
+  clearStoredAdminPassword,
+  getStoredAdminPassword,
+} from '@/lib/admin-auth-client';
 
 export default function AdminProductsPage() {
   const router = useRouter();
@@ -18,7 +22,7 @@ export default function AdminProductsPage() {
   const [password, setPassword] = useState('');
 
   useEffect(() => {
-    const pwd = sessionStorage.getItem('admin-password');
+    const pwd = getStoredAdminPassword();
     if (!pwd) { router.push('/admin'); return; }
     setPassword(pwd);
     loadProducts(pwd);
@@ -32,7 +36,7 @@ export default function AdminProductsPage() {
   }
 
   async function toggleStock(product: Product) {
-    const pwd = sessionStorage.getItem('admin-password') ?? '';
+    const pwd = getStoredAdminPassword() ?? '';
     await fetch(`/api/products/${product.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'x-admin-password': pwd },
@@ -45,7 +49,7 @@ export default function AdminProductsPage() {
 
   async function deleteProduct(id: string) {
     if (!confirm('Da li ste sigurni da želite obrisati ovaj tepih?')) return;
-    const pwd = sessionStorage.getItem('admin-password') ?? '';
+    const pwd = getStoredAdminPassword() ?? '';
     const res = await fetch(`/api/products/${id}`, {
       method: 'DELETE',
       headers: { 'x-admin-password': pwd },
@@ -88,7 +92,7 @@ export default function AdminProductsPage() {
             Hero slajdovi
           </Link>
           <button
-            onClick={() => { sessionStorage.removeItem('admin-password'); router.push('/admin'); }}
+            onClick={() => { clearStoredAdminPassword(); router.push('/admin'); }}
             className="flex items-center gap-2 text-sm hover:bg-white/20 px-3 py-1.5 rounded-lg transition-colors"
           >
             <LogOut className="w-4 h-4" />

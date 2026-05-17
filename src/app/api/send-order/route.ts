@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { error } = await resend.emails.send({
-    from: 'narudzbe@merinos.ba',
+    from: process.env.RESEND_FROM_EMAIL ?? 'onboarding@resend.dev',
     to: ownerEmail,
     subject: `Nova narudžba — ${form.ime} ${form.prezime}`,
     html,

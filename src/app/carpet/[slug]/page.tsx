@@ -227,7 +227,7 @@ export default function ProductPage() {
           </div>
 
           <p className="text-xs text-gray-400 text-center">
-            Plaćanje pouzećem · Dostava 12 KM (besplatno iznad 200 KM)
+            Plaćanje pouzećem · Dostava na adresu
           </p>
         </div>
       </div>

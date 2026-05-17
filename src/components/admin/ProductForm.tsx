@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Product } from '@/types';
 import { CATEGORIES } from '@/lib/sample-products';
 import { slugify } from '@/lib/utils';
+import { getStoredAdminPassword } from '@/lib/admin-auth-client';
 
 interface Props {
   product: Product | null;
@@ -38,7 +39,7 @@ export default function ProductForm({ product, onSaved, onClose }: Props) {
 
   async function uploadImage(file: File) {
     setUploading(true);
-    const pwd = sessionStorage.getItem('admin-password') ?? '';
+    const pwd = getStoredAdminPassword() ?? '';
     const fd = new FormData();
     fd.append('file', file);
     const res = await fetch('/api/upload', {
@@ -64,7 +65,7 @@ export default function ProductForm({ product, onSaved, onClose }: Props) {
       return;
     }
     setSaving(true);
-    const pwd = sessionStorage.getItem('admin-password') ?? '';
+    const pwd = getStoredAdminPassword() ?? '';
     const payload = {
       name: form.name,
       slug: slugify(form.name),

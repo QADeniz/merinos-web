@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Tepih Centar Merinos | Sarajevo',
     description: 'Najveći izbor tepiha u Sarajevu',
-    url: 'https://merinos.ba',
+    url: 'https://tepihcentarmerinos.ba',
     siteName: 'Tepih Centar Merinos',
     locale: 'bs_BA',
     type: 'website',

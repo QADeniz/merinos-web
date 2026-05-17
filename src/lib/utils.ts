@@ -9,10 +9,11 @@ export function formatPrice(price: number): string {
   return `${price.toFixed(2)} KM`;
 }
 
-export function getDeliveryFee(subtotal: number): number {
-  const freeOver = Number(process.env.NEXT_PUBLIC_FREE_DELIVERY_OVER ?? 200);
-  const fee = Number(process.env.NEXT_PUBLIC_DELIVERY_FEE ?? 12);
-  return subtotal >= freeOver ? 0 : fee;
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function isUuid(value: string): boolean {
+  return UUID_RE.test(value);
 }
 
 export function slugify(text: string): string {

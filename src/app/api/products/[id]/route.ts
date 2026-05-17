@@ -6,6 +6,7 @@ import {
   isSupabaseConfigured,
   updateLocalProduct,
 } from '@/lib/server-store';
+import { isUuid } from '@/lib/utils';
 
 export async function GET(
   _request: NextRequest,
@@ -22,11 +23,11 @@ export async function GET(
     return NextResponse.json(found);
   }
 
-  const { data, error } = await getSupabase()
-    .from('products')
-    .select('*')
-    .or(`id.eq.${id},slug.eq.${id}`)
-    .single();
+  const lookup = getSupabase().from('products').select('*');
+  const { data, error } = await (isUuid(id)
+    ? lookup.eq('id', id)
+    : lookup.eq('slug', id)
+  ).single();
 
   if (error || !data) {
     return NextResponse.json({ error: 'Nije pronađeno' }, { status: 404 });

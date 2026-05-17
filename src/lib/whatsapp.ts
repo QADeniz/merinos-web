@@ -1,10 +1,8 @@
 import { CartItem, CheckoutFormData } from '@/types';
-import { formatPrice, getDeliveryFee } from './utils';
+import { formatPrice } from './utils';
 
 function buildOrderMessage(items: CartItem[], form: CheckoutFormData): string {
   const subtotal = items.reduce((sum, i) => sum + i.product.price * i.quantity, 0);
-  const delivery = getDeliveryFee(subtotal);
-  const total = subtotal + delivery;
 
   const itemLines = items
     .map((i) => {
@@ -17,16 +15,13 @@ function buildOrderMessage(items: CartItem[], form: CheckoutFormData): string {
     .join('\n');
 
   return (
-    `Zdravo! Narudžba sa merinos.ba\n\n` +
+    `Zdravo! Narudžba sa tepihcentarmerinos.ba\n\n` +
     `Ime: ${form.ime} ${form.prezime}\n` +
     `Adresa: ${form.adresa}, ${form.grad}${form.postanski_broj ? ` ${form.postanski_broj}` : ''}\n` +
     `Telefon: ${form.telefon}\n` +
     (form.email ? `Email: ${form.email}\n` : '') +
     `\nNarudžba:\n${itemLines}\n\n` +
-    (delivery === 0
-      ? `Dostava: BESPLATNA\n`
-      : `Dostava: ${formatPrice(delivery)}\n`) +
-    `Ukupno: ${formatPrice(total)}\n` +
+    `Ukupno: ${formatPrice(subtotal)}\n` +
     `Plaćanje: Pouzećem`
   );
 }
@@ -45,8 +40,6 @@ export function buildViberUrl(items: CartItem[], form: CheckoutFormData): string
 
 export function buildOrderEmailHtml(items: CartItem[], form: CheckoutFormData): string {
   const subtotal = items.reduce((sum, i) => sum + i.product.price * i.quantity, 0);
-  const delivery = getDeliveryFee(subtotal);
-  const total = subtotal + delivery;
 
   const rows = items
     .map((i) => {
@@ -65,7 +58,7 @@ export function buildOrderEmailHtml(items: CartItem[], form: CheckoutFormData): 
   return `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
       <div style="background:#cc0000;padding:20px;text-align:center">
-        <h1 style="color:white;margin:0;font-size:24px">Nova narudžba — merinos.ba</h1>
+        <h1 style="color:white;margin:0;font-size:24px">Nova narudžba — tepihcentarmerinos.ba</h1>
       </div>
       <div style="padding:24px;background:#f9f9f9">
         <h2 style="color:#333;margin-top:0">Podaci kupca</h2>
@@ -87,8 +80,7 @@ export function buildOrderEmailHtml(items: CartItem[], form: CheckoutFormData): 
         </table>
 
         <div style="margin-top:16px;text-align:right">
-          <p>Dostava: ${delivery === 0 ? 'BESPLATNA' : formatPrice(delivery)}</p>
-          <p style="font-size:20px;font-weight:bold;color:#cc0000">Ukupno: ${formatPrice(total)}</p>
+          <p style="font-size:20px;font-weight:bold;color:#cc0000">Ukupno: ${formatPrice(subtotal)}</p>
           <p>Plaćanje: Pouzećem</p>
         </div>
       </div>

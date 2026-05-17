@@ -7,9 +7,8 @@ import { useState, useEffect } from 'react';
 import { useCart } from '@/context/CartContext';
 
 const MARQUEE_ITEMS = [
-  'Dostava na adresu — 12 KM',
+  'Dostava na adresu',
   'Plaćanje pouzećem',
-  'Besplatna dostava iznad 200 KM',
   '97.000+ zadovoljnih kupaca',
   'Brza dostava · Cijela BiH',
   'Tepih Centar Merinos · Sarajevo',

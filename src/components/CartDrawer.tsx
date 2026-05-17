@@ -4,15 +4,11 @@ import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import { formatPrice, getDeliveryFee } from '@/lib/utils';
+import { formatPrice } from '@/lib/utils';
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, subtotal, totalItems } =
     useCart();
-
-  const delivery = getDeliveryFee(subtotal);
-  const total = subtotal + delivery;
-  const freeOver = Number(process.env.NEXT_PUBLIC_FREE_DELIVERY_OVER ?? 200);
 
   return (
     <>
@@ -121,26 +117,9 @@ export default function CartDrawer() {
         {/* Footer */}
         {items.length > 0 && (
           <div className="border-t px-4 py-4 bg-white">
-            {subtotal < freeOver && (
-              <p className="text-xs text-gray-500 mb-3 text-center">
-                Dodajte još{' '}
-                <span className="font-bold text-[#cc0000]">
-                  {formatPrice(freeOver - subtotal)}
-                </span>{' '}
-                za besplatnu dostavu
-              </p>
-            )}
-            <div className="flex justify-between text-sm text-gray-600 mb-1">
-              <span>Proizvodi</span>
-              <span>{formatPrice(subtotal)}</span>
-            </div>
-            <div className="flex justify-between text-sm text-gray-600 mb-3">
-              <span>Dostava</span>
-              <span>{delivery === 0 ? 'BESPLATNA' : formatPrice(delivery)}</span>
-            </div>
             <div className="flex justify-between font-bold text-lg mb-4 border-t pt-3">
               <span>Ukupno</span>
-              <span className="text-[#cc0000]">{formatPrice(total)}</span>
+              <span className="text-[#cc0000]">{formatPrice(subtotal)}</span>
             </div>
             <Link
               href="/checkout"

@@ -7,6 +7,10 @@ import Image from 'next/image';
 import { LogOut, Upload, Loader2, Save, MonitorPlay, Package } from 'lucide-react';
 import type { HeroSlide } from '@/lib/hero-slides-data';
 import { isHeroSlide } from '@/lib/hero-slides-data';
+import {
+  clearStoredAdminPassword,
+  getStoredAdminPassword,
+} from '@/lib/admin-auth-client';
 
 export default function AdminHeroPage() {
   const router = useRouter();
@@ -19,7 +23,7 @@ export default function AdminHeroPage() {
   const fileRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
-    const pwd = sessionStorage.getItem('admin-password');
+    const pwd = getStoredAdminPassword();
     if (!pwd) {
       router.push('/admin');
       return;
@@ -44,7 +48,7 @@ export default function AdminHeroPage() {
   }
 
   async function uploadImage(index: number, file: File) {
-    const pwd = sessionStorage.getItem('admin-password') ?? '';
+    const pwd = getStoredAdminPassword() ?? '';
     setUploadingIdx(index);
     setError('');
     const fd = new FormData();
@@ -67,7 +71,7 @@ export default function AdminHeroPage() {
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
-    const pwd = sessionStorage.getItem('admin-password') ?? '';
+    const pwd = getStoredAdminPassword() ?? '';
     setSaving(true);
     setMessage('');
     setError('');
@@ -119,7 +123,7 @@ export default function AdminHeroPage() {
             <button
               type="button"
               onClick={() => {
-                sessionStorage.removeItem('admin-password');
+                clearStoredAdminPassword();
                 router.push('/admin');
               }}
               className="flex items-center gap-2 text-sm hover:bg-white/20 px-3 py-1.5 rounded-lg transition-colors"

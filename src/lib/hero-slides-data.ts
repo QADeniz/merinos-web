@@ -27,7 +27,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   },
   {
     image: '/gallery/03.png',
-    tag: 'Dostava 12 KM · Plaćanje pouzećem',
+    tag: 'Plaćanje pouzećem · Dostava na adresu',
     line1: 'Pronađite savršen',
     accent: 'tepih za dom',
     sub: 'Stazači, dječiji, kupatilski — povoljne cijene, brza dostava.',

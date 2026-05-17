@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Lock, Truck, CheckCircle, Loader2 } from 'lucide-react';
+import { Lock, CheckCircle, Loader2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { formatPrice, getDeliveryFee } from '@/lib/utils';
+import { formatPrice } from '@/lib/utils';
 import { buildWhatsAppUrl, buildViberUrl } from '@/lib/whatsapp';
 import { CheckoutFormData } from '@/types';
 
@@ -43,10 +43,6 @@ export default function CheckoutPage() {
   const [errors, setErrors] = useState<Partial<CheckoutFormData>>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-
-  const delivery = getDeliveryFee(subtotal);
-  const total = subtotal + delivery;
-  const freeOver = Number(process.env.NEXT_PUBLIC_FREE_DELIVERY_OVER ?? 200);
 
   function validate(): boolean {
     const e: Partial<CheckoutFormData> = {};
@@ -325,27 +321,10 @@ export default function CheckoutPage() {
               ))}
             </div>
 
-            <div className="border-t pt-4 space-y-2">
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Proizvod</span>
-                <span>{formatPrice(subtotal)}</span>
-              </div>
-              <div className="flex justify-between text-sm text-gray-600">
-                <span className="flex items-center gap-1">
-                  <Truck className="w-3.5 h-3.5" /> Dostava:
-                </span>
-                <span className={delivery === 0 ? 'text-green-600 font-medium' : ''}>
-                  {delivery === 0 ? 'BESPLATNA' : formatPrice(delivery)}
-                </span>
-              </div>
-              {subtotal < freeOver && (
-                <p className="text-xs text-gray-400 text-right">
-                  Još {formatPrice(freeOver - subtotal)} do besplatne dostave
-                </p>
-              )}
-              <div className="flex justify-between font-black text-lg border-t pt-3">
+            <div className="border-t pt-4">
+              <div className="flex justify-between font-black text-lg">
                 <span>Ukupno</span>
-                <span className="text-[#cc0000]">{formatPrice(total)}</span>
+                <span className="text-[#cc0000]">{formatPrice(subtotal)}</span>
               </div>
             </div>
           </div>

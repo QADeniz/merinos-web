@@ -22,9 +22,9 @@ const SORT_OPTIONS = [
 
 /* ── Benefits strip (Stepevi / Ruggable pattern) ── */
 const BENEFITS = [
-  { icon: Truck,        title: 'Dostava na adresu',       sub: 'Samo 12 KM · cijela BiH'      },
+  { icon: Truck,        title: 'Dostava na adresu',       sub: 'Cijela Bosna i Hercegovina'    },
   { icon: ShieldCheck,  title: 'Plaćanje pouzećem',        sub: 'Platite kad preuzimate'        },
-  { icon: Star,         title: 'Besplatna dostava',        sub: 'Za narudžbe iznad 200 KM'      },
+  { icon: Star,         title: 'Veliki izbor',             sub: 'Asude, klasični, moderni tepisi' },
   { icon: MessageCircle,title: 'Brza komunikacija',        sub: 'WhatsApp · Viber · Telefon'    },
 ];
 
